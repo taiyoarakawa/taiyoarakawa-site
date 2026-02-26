@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ドライバー人事評価シート</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d2137;
+    --navy2: #1a3a5c;
+    --blue: #2c5f8a;
+    --sky: #4a90d9;
+    --orange: #e07b2a;
+    --orange-light: #fff3e8;
+    --green: #2a7a4a;
+    --green-light: #e8f5ee;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --gray: #f4f6f9;
+    --gray2: #e8ecf1;
+    --gray3: #aab4bf;
+    --text: #1a2535;
+    --text2: #4a5568;
+    --white: #ffffff;
+    --shadow: 0 4px 24px rgba(13,33,55,0.10);
+    --shadow-lg: 0 8px 40px rgba(13,33,55,0.16);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: #eef2f7;
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header-title {
+    display: flex;
+    flex-direction: column;
+  }
+  .header-title .main {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+  }
+  .header-title .sub {
+    font-size: 11px;
+    color: #7a9dbf;
+    margin-top: 2px;
+    font-family: 'DM Mono', monospace;
+  }
+  .header-badge {
+    background: var(--orange);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 16px;
+  }
+  .progress-track {
+    height: 3px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), #f5a623);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-text {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: #7a9dbf;
+  }
+
+  /* ===== MAIN LAYOUT ===== */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+  .card:nth-child(1) { animation-delay: 0.0s; }
+  .card:nth-child(2) { animation-delay: 0.05s; }
+  .card:nth-child(3) { animation-delay: 0.10s; }
+  .card:nth-child(4) { animation-delay: 0.15s; }
+  .card:nth-child(5) { animation-delay: 0.20s; }
+  .card:nth-child(6) { animation-delay: 0.25s; }
+  .card:nth-child(7) { animation-delay: 0.30s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    background: linear-gradient(135deg, var(--navy2) 0%, var(--blue) 100%);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-header.orange { background: linear-gradient(135deg, #b85e1a 0%, var(--orange) 100%); }
+  .card-header.green  { background: linear-gradient(135deg, #1a5a34 0%, var(--green) 100%); }
+
+  .card-num {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.03em;
+  }
+  .card-points {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.15);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .card-body { padding: 0; }
+
+  /* ===== INFO FIELDS ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .info-field {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--gray2);
+    border-right: 1px solid var(--gray2);
+  }
+  .info-field:nth-child(even) { border-right: none; }
+  .info-field:nth-last-child(-n+2) { border-bottom: none; }
+  .info-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+  .info-input, .info-select {
+    width: 100%;
+    border: 1.5px solid var(--gray2);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--gray);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+  .info-input:focus, .info-select:focus {
+    border-color: var(--sky);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(74,144,217,0.15);
+  }
+  .info-select { cursor: pointer; }
+
+  /* ===== EVAL ROWS ===== */
+  .eval-item {
+    border-bottom: 1px solid var(--gray2);
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    transition: background 0.15s;
+  }
+  .eval-item:last-child { border-bottom: none; }
+  .eval-item:hover { background: #f9fbff; }
+
+  .eval-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .eval-criteria {
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .eval-max {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--gray3);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .score-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 80px;
+  }
+  .score-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gray3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .score-input-wrap {
+    display: flex;
+    gap: 6px;
+  }
+  .score-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .score-tag {
+    font-size: 9px;
+    color: var(--gray3);
+    font-weight: 600;
+  }
+
+  .score-input {
+    width: 54px;
+    text-align: center;
+    border: 1.5px solid var(--gray2);
+    border-radius: 8px;
+    padding: 7px 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--navy2);
+    background: var(--gray);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+  }
+  .score-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .score-input:focus {
+    border-color: var(--sky);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(74,144,217,0.15);
+  }
+  .score-input.self { border-color: #d4e6f6; }
+  .score-input.manager { border-color: #d4f0e0; }
+  .score-input.self:focus { border-color: var(--sky); }
+  .score-input.manager:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(42,122,74,0.12); }
+
+  /* Category subtotal */
+  .cat-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: var(--gray);
+    border-top: 2px solid var(--gray2);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .cat-subtotal-vals {
+    display: flex;
+    gap: 16px;
+    font-family: 'DM Mono', monospace;
+  }
+  .cat-subtotal-vals span {
+    font-size: 13px;
+  }
+  .cat-subtotal-vals .self-val { color: var(--sky); }
+  .cat-subtotal-vals .mgr-val  { color: var(--green); }
+
+  /* ===== TOTAL SCORE CARD ===== */
+  .total-card {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, var(--blue) 100%);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-shadow: var(--shadow-lg);
+    flex-wrap: wrap;
+  }
+  .total-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .total-scores {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .total-score-item {
+    text-align: center;
+  }
+  .total-score-item .ts-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .total-score-item .ts-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .ts-val.self-total { color: #7ec8f5; }
+  .ts-val.mgr-total  { color: #7adb9f; }
+  .ts-val.final      { color: white; }
+
+  .rank-badge {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    font-weight: 900;
+    border: 3px solid rgba(255,255,255,0.3);
+    font-family: 'DM Mono', monospace;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    transition: all 0.3s;
+  }
+  .rank-badge.S { background: #d4a017; border-color: #ffd700; color: #fff; }
+  .rank-badge.A { background: #2a7a4a; border-color: #7adb9f; }
+  .rank-badge.B { background: #2c5f8a; border-color: #7ec8f5; }
+  .rank-badge.C { background: #666; border-color: #aaa; }
+  .rank-badge.D { background: #c0392b; border-color: #ff6b6b; }
+
+  /* ===== TEXTAREA ===== */
+  .feedback-section { padding: 0; }
+  .feedback-item {
+    border-bottom: 1px solid var(--gray2);
+  }
+  .feedback-item:last-child { border-bottom: none; }
+  .feedback-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--blue);
+    padding: 12px 18px 0;
+    letter-spacing: 0.04em;
+  }
+  .feedback-textarea {
+    width: 100%;
+    min-height: 80px;
+    border: none;
+    resize: vertical;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    padding: 8px 18px 14px;
+    background: transparent;
+    outline: none;
+    line-height: 1.7;
+  }
+  .feedback-textarea::placeholder { color: #c0c8d0; }
+  .feedback-textarea:focus { background: #f9fbff; }
+
+  /* ===== SIGNATURE ===== */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .sig-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--gray2);
+    border-right: 1px solid var(--gray2);
+  }
+  .sig-item:nth-child(even) { border-right: none; }
+  .sig-item:nth-last-child(-n+2) { border-bottom: none; }
+  .sig-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+  }
+  .sig-input {
+    width: 100%;
+    border: none;
+    border-bottom: 1.5px solid var(--gray2);
+    padding: 6px 4px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    background: transparent;
+    transition: border-color 0.2s;
+  }
+  .sig-input:focus { border-bottom-color: var(--sky); }
+
+  /* ===== SUBMIT BUTTON ===== */
+  .submit-wrap {
+    padding: 0 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--navy2), var(--blue));
+    color: white;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    letter-spacing: 0.06em;
+    box-shadow: 0 4px 20px rgba(26,58,92,0.35);
+    transition: all 0.2s;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(26,58,92,0.45); }
+  .btn-submit:active { transform: translateY(0); }
+
+  /* ===== PRINT =====  */
+  .print-btn {
+    background: transparent;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .print-btn:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 40px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-lg);
+    white-space: nowrap;
+    z-index: 9999;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 600px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .info-field { border-right: none; }
+    .info-field:nth-last-child(-n+2) { border-bottom: 1px solid var(--gray2); }
+    .info-field:last-child { border-bottom: none; }
+
+    .eval-item { grid-template-columns: 1fr; gap: 10px; }
+    .score-group { flex-direction: row; align-items: center; min-width: unset; }
+    .score-label { min-width: 50px; }
+
+    .sig-grid { grid-template-columns: 1fr; }
+    .sig-item { border-right: none; }
+    .sig-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--gray2); }
+    .sig-item:last-child { border-bottom: none; }
+
+    .total-card { flex-direction: column; text-align: center; }
+    .total-scores { justify-content: center; }
+
+    .header-title .main { font-size: 15px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .site-header { position: static; }
+    .print-btn, .btn-submit, .toast { display: none; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-title">
+      <div class="main">ドライバー人事評価シート</div>
+      <div class="sub">DR-002 ｜ 中距離・地域配送専用 ｜ 四半期版</div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨 印刷</button>
+    <div class="header-badge">四半期評価</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressBar" style="width:0%"></div></div>
+    <div class="progress-text"><span id="progressLabel">入力進捗</span><span id="progressPct">0%</span></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ① 基本情報 -->
+  <div class="card" id="section-info">
+    <div class="card-header">
+      <div class="card-num">1</div>
+      <div class="card-title">ドライバー基本情報</div>
+    </div>
+    <div class="card-body">
+      <div class="info-grid">
+        <div class="info-field">
+          <div class="info-label">氏名</div>
+          <input type="text" class="info-input trackable" id="f_name" placeholder="山田 太郎">
+        </div>
+        <div class="info-field">
+          <div class="info-label">社員番号</div>
+          <input type="text" class="info-input trackable" id="f_id" placeholder="DRV-0001" style="font-family:'DM Mono',monospace;">
+        </div>
+        <div class="info-field">
+          <div class="info-label">所属営業所</div>
+          <input type="text" class="info-input trackable" id="f_office" placeholder="〇〇営業所">
+        </div>
+        <div class="info-field">
+          <div class="info-label">雇用区分</div>
+          <select class="info-select trackable" id="f_emp">
+            <option value="">選択してください</option>
+            <option>正社員</option>
+            <option>契約社員</option>
+            <option>パート・アルバイト</option>
+          </select>
+        </div>
+        <div class="info-field">
+          <div class="info-label">評価期間</div>
+          <input type="text" class="info-input trackable" id="f_period" placeholder="例：2026年1月〜3月（Q4）">
+        </div>
+        <div class="info-field">
+          <div class="info-label">担当ルート区分</div>
+          <select class="info-select trackable" id="f_route">
+            <option value="">選択してください</option>
+            <option>定期幹線</option>
+            <option>地域配送</option>
+            <option>混載</option>
+          </select>
+        </div>
+        <div class="info-field">
+          <div class="info-label">使用車両・免許</div>
+          <input type="text" class="info-input trackable" id="f_vehicle" placeholder="例：4t車・中型免許">
+        </div>
+        <div class="info-field">
+          <div class="info-label">評価回</div>
+          <select class="info-select trackable" id="f_quarter">
+            <option value="">選択してください</option>
+            <option>Q1（4〜6月）</option>
+            <option>Q2（7〜9月）</option>
+            <option>Q3（10〜12月）</option>
+            <option>Q4（1〜3月）</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 評価 -->
+  <div id="eval-cards"></div>
+
+  <!-- スコアサマリー -->
+  <div class="total-card" id="total-card">
+    <div>
+      <div class="total-label">総合スコア</div>
+    </div>
+    <div class="total-scores">
+      <div class="total-score-item">
+        <div class="ts-label">自己評価</div>
+        <div class="ts-val self-total" id="selfTotal">—</div>
+      </div>
+      <div class="total-score-item">
+        <div class="ts-label">上司評価</div>
+        <div class="ts-val mgr-total" id="mgrTotal">—</div>
+      </div>
+      <div class="total-score-item">
+        <div class="ts-label">確定スコア</div>
+        <div class="ts-val final" id="finalScore">—</div>
+      </div>
+    </div>
+    <div class="rank-badge" id="rankBadge">—</div>
+  </div>
+
+  <!-- フィードバック -->
+  <div class="card">
+    <div class="card-header orange">
+      <div class="card-num">7</div>
+      <div class="card-title">フィードバック・育成計画</div>
+    </div>
+    <div class="feedback-section">
+      <div class="feedback-item">
+        <label class="feedback-label">今期の強み・成果（具体的事例）</label>
+        <textarea class="feedback-textarea trackable" placeholder="例：無事故・無違反を達成し、顧客からも高評価を複数いただいた。" rows="3"></textarea>
+      </div>
+      <div class="feedback-item">
+        <label class="feedback-label">改善が必要な点・課題</label>
+        <textarea class="feedback-textarea trackable" placeholder="例：急ブレーキ件数が目標より多かったため、運転スムーズさの向上が必要。" rows="3"></textarea>
+      </div>
+      <div class="feedback-item">
+        <label class="feedback-label">次期の重点目標（SMART目標で記入）</label>
+        <textarea class="feedback-textarea trackable" placeholder="例：次四半期は急ブレーキ件数を月3件以内に抑え、燃費目標15km/Lを達成する。" rows="3"></textarea>
+      </div>
+      <div class="feedback-item">
+        <label class="feedback-label">必要な支援・研修</label>
+        <textarea class="feedback-textarea trackable" placeholder="例：エコドライブ研修の受講を希望。" rows="2"></textarea>
+      </div>
+      <div class="feedback-item">
+        <label class="feedback-label">上司コメント</label>
+        <textarea class="feedback-textarea trackable" placeholder="上司記入欄" rows="3"></textarea>
+      </div>
+      <div class="feedback-item">
+        <label class="feedback-label">本人コメント・意見</label>
+        <textarea class="feedback-textarea trackable" placeholder="本人記入欄" rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 署名 -->
+  <div class="card">
+    <div class="card-header green">
+      <div class="card-num">8</div>
+      <div class="card-title">確認・署名</div>
+    </div>
+    <div class="card-body">
+      <div class="sig-grid">
+        <div class="sig-item">
+          <div class="sig-name">ドライバー本人</div>
+          <input type="text" class="sig-input trackable" placeholder="氏名を記入">
+        </div>
+        <div class="sig-item">
+          <div class="sig-name">確認日</div>
+          <input type="date" class="sig-input trackable">
+        </div>
+        <div class="sig-item">
+          <div class="sig-name">運行管理者（直属上司）</div>
+          <input type="text" class="sig-input trackable" placeholder="氏名を記入">
+        </div>
+        <div class="sig-item">
+          <div class="sig-name">確認日</div>
+          <input type="date" class="sig-input trackable">
+        </div>
+        <div class="sig-item">
+          <div class="sig-name">営業所長</div>
+          <input type="text" class="sig-input trackable" placeholder="氏名を記入">
+        </div>
+        <div class="sig-item">
+          <div class="sig-name">確認日</div>
+          <input type="date" class="sig-input trackable">
+        </div>
+        <div class="sig-item">
+          <div class="sig-name">人事部確認者</div>
+          <input type="text" class="sig-input trackable" placeholder="氏名を記入">
+        </div>
+        <div class="sig-item">
+          <div class="sig-name">確認日</div>
+          <input type="date" class="sig-input trackable">
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="submit-wrap">
+  <button class="btn-submit" onclick="handleSubmit()">✅ 評価シートを保存・確認する</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATEGORIES = [
+  {
+    id: "safety", title: "安全運転", points: 30, num: "2",
+    items: [
+      { name: "速度・信号遵守の徹底", max: 7, criteria: "違反ゼロ=7点、1件=4点、2件以上=0点" },
+      { name: "車間距離・安全確認（ドラレコ評価）", max: 7, criteria: "月次ドラレコスコア85点以上=7点" },
+      { name: "急発進・急ブレーキ件数", max: 6, criteria: "月0〜3件=6点、4〜7件=3点、8件以上=0点" },
+      { name: "ヒヤリハット・事故件数", max: 6, criteria: "ゼロ=6点、ヒヤリ1件=3点、事故=0点" },
+      { name: "夜間・悪天候時の安全対応", max: 4, criteria: "速度調整・報告が適切かを上司が判定" },
+    ]
+  },
+  {
+    id: "quality", title: "業務品質", points: 25, num: "3",
+    items: [
+      { name: "時間通りの集荷・配達達成率", max: 8, criteria: "98%以上=8点、95%=5点、90%未満=2点" },
+      { name: "積み込み・積み降ろしの効率・正確性", max: 6, criteria: "誤積載・荷崩れゼロ。手順遵守度" },
+      { name: "荷物の取り扱い丁寧さ（破損・汚損）", max: 6, criteria: "クレーム件数ゼロ=6点、1件=3点" },
+      { name: "ルート計画・燃費管理の最適化", max: 5, criteria: "燃費目標達成率・ルート効率を評価" },
+    ]
+  },
+  {
+    id: "customer", title: "顧客対応", points: 20, num: "4",
+    items: [
+      { name: "挨拶・礼節・身だしなみ", max: 6, criteria: "服装・言葉遣いを上司が定期確認" },
+      { name: "取引先・顧客からの満足度", max: 8, criteria: "クレームゼロ=8点、お褒め=+2点加算" },
+      { name: "不在・イレギュラー対応の適切さ", max: 6, criteria: "自己判断せず報連相ができているか" },
+    ]
+  },
+  {
+    id: "compliance", title: "法令遵守・健康管理", points: 15, num: "5",
+    items: [
+      { name: "アルコール検査完全遵守", max: 6, criteria: "違反・スキップゼロが必須。1件でも0点" },
+      { name: "点呼・日報・デジタコの記録正確性", max: 5, criteria: "未記入・虚偽ゼロ=5点。記入漏れ1件=3点" },
+      { name: "出勤率・体調管理（急な欠勤回数）", max: 4, criteria: "欠勤0=4点、1〜2回=2点、3回以上=0点" },
+    ]
+  },
+  {
+    id: "org", title: "組織貢献", points: 10, num: "6",
+    items: [
+      { name: "後輩・新人ドライバーへのサポート", max: 5, criteria: "指導・同乗研修への積極的関与" },
+      { name: "改善提案・安全活動への参加", max: 5, criteria: "提案件数・ミーティング出席率で評価" },
+    ]
+  }
+];
+
+// Build eval cards
+const evalContainer = document.getElementById('eval-cards');
+
+CATEGORIES.forEach(cat => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-header">
+      <div class="card-num">${cat.num}</div>
+      <div class="card-title">${cat.title}</div>
+      <div class="card-points">${cat.points}点</div>
+    </div>
+    <div class="card-body" id="body-${cat.id}"></div>
+    <div class="cat-subtotal">
+      <span>${cat.title} 小計</span>
+      <div class="cat-subtotal-vals">
+        <span class="self-val" id="self-sub-${cat.id}">自己: —</span>
+        <span class="mgr-val" id="mgr-sub-${cat.id}">上司: —</span>
+      </div>
+    </div>
+  `;
+  evalContainer.appendChild(card);
+
+  const body = document.getElementById(`body-${cat.id}`);
+  cat.items.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'eval-item';
+    row.innerHTML = `
+      <div>
+        <div class="eval-name">${item.name}</div>
+        <div class="eval-criteria">${item.criteria}</div>
+      </div>
+      <div class="eval-max">満点<br><strong>${item.max}</strong>点</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div class="score-group">
+          <div style="display:flex;gap:8px;align-items:flex-end;">
+            <div class="score-input-group">
+              <div class="score-tag">自己</div>
+              <input type="number" class="score-input self trackable"
+                data-cat="${cat.id}" data-type="self" data-max="${item.max}"
+                min="0" max="${item.max}" placeholder="—"
+                oninput="clampInput(this);recalculate()">
+            </div>
+            <div class="score-input-group">
+              <div class="score-tag">上司</div>
+              <input type="number" class="score-input manager trackable"
+                data-cat="${cat.id}" data-type="mgr" data-max="${item.max}"
+                min="0" max="${item.max}" placeholder="—"
+                oninput="clampInput(this);recalculate()">
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    body.appendChild(row);
+  });
+});
+
+function clampInput(el) {
+  const max = parseInt(el.dataset.max);
+  let v = parseInt(el.value);
+  if (isNaN(v)) return;
+  if (v < 0) el.value = 0;
+  if (v > max) el.value = max;
+}
+
+function recalculate() {
+  let selfGrand = 0, mgrGrand = 0;
+  let selfComplete = true, mgrComplete = true;
+
+  CATEGORIES.forEach(cat => {
+    let selfSum = 0, mgrSum = 0;
+    let selfFull = true, mgrFull = true;
+
+    document.querySelectorAll(`input[data-cat="${cat.id}"][data-type="self"]`).forEach(el => {
+      const v = parseFloat(el.value);
+      if (!isNaN(v)) selfSum += v; else selfFull = false;
+    });
+    document.querySelectorAll(`input[data-cat="${cat.id}"][data-type="mgr"]`).forEach(el => {
+      const v = parseFloat(el.value);
+      if (!isNaN(v)) mgrSum += v; else mgrFull = false;
+    });
+
+    document.getElementById(`self-sub-${cat.id}`).textContent = selfFull ? `自己: ${selfSum}/${cat.points}` : `自己: —`;
+    document.getElementById(`mgr-sub-${cat.id}`).textContent  = mgrFull  ? `上司: ${mgrSum}/${cat.points}` : `上司: —`;
+
+    if (!selfFull) selfComplete = false; else selfGrand += selfSum;
+    if (!mgrFull)  mgrComplete  = false; else mgrGrand  += mgrSum;
+  });
+
+  document.getElementById('selfTotal').textContent = selfComplete ? selfGrand : '—';
+  document.getElementById('mgrTotal').textContent  = mgrComplete  ? mgrGrand  : '—';
+
+  if (selfComplete && mgrComplete) {
+    const final = Math.round((selfGrand + mgrGrand) / 2);
+    document.getElementById('finalScore').textContent = final;
+    const rank = getrank(final);
+    const rb = document.getElementById('rankBadge');
+    rb.textContent = rank;
+    rb.className = `rank-badge ${rank}`;
+  } else {
+    document.getElementById('finalScore').textContent = '—';
+    const rb = document.getElementById('rankBadge');
+    rb.textContent = '—';
+    rb.className = 'rank-badge';
+  }
+
+  updateProgress();
+}
+
+function getrank(score) {
+  if (score >= 90) return 'S';
+  if (score >= 80) return 'A';
+  if (score >= 70) return 'B';
+  if (score >= 60) return 'C';
+  return 'D';
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.trackable');
+  let filled = 0;
+  all.forEach(el => {
+    const v = (el.type === 'number') ? el.value : el.value.trim();
+    if (v !== '' && v !== null) filled++;
+  });
+  const pct = Math.round(filled / all.length * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressLabel').textContent = `入力進捗（${filled}/${all.length}項目）`;
+}
+
+function showToast(msg, duration = 3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function handleSubmit() {
+  const name  = document.getElementById('f_name').value.trim();
+  const period = document.getElementById('f_period').value.trim();
+  const quarter = document.getElementById('f_quarter').value;
+
+  if (!name) { showToast('⚠ 氏名を入力してください'); return; }
+  if (!quarter) { showToast('⚠ 評価回（四半期）を選択してください'); return; }
+
+  const finalEl = document.getElementById('finalScore').textContent;
+  if (finalEl === '—') {
+    showToast('⚠ 全評価項目（自己・上司）を入力してください');
+    return;
+  }
+
+  const rank = document.getElementById('rankBadge').textContent;
+  const rankLabels = { S: '卓越', A: '優秀', B: '標準以上', C: '標準', D: '要改善' };
+  showToast(`✅ ${name}さんの評価が保存されました｜確定スコア: ${finalEl}点 / ランク ${rank}（${rankLabels[rank] || ''}）`, 5000);
+}
+
+// Info fields update progress
+document.querySelectorAll('.info-input, .info-select, .feedback-textarea, .sig-input').forEach(el => {
+  el.addEventListener('input', updateProgress);
+  el.addEventListener('change', updateProgress);
+});
+
+updateProgress();
+</script>
+</body>
+</html>
